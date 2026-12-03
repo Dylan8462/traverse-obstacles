@@ -1,6 +1,7 @@
 # object.py
 
 import pygame as pg
+
 import settings as st
 from states import Facing, Status
 

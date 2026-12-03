@@ -1,7 +1,9 @@
 # player.py
 
 import pygame as pg
+
 import settings as st
+from audio import Audio
 from object import Object
 from states import Facing, Status
 
@@ -34,7 +36,7 @@ class Player(Object):
             Facing.LEFT: Object.sprite(48, 16, flip = True),
             Facing.RIGHT: Object.sprite(48, 16),
         }
-        
+
         self.score: int = 0
         self.reset()
 
@@ -87,3 +89,5 @@ class Player(Object):
         
         self.col = max(0, min(st.COLS - 1, self.col + dx)) # clamp player inside bounds
         self.row = max(0, min(st.ROWS - 1, self.row + dy)) # same but bottom / top
+        
+        Audio.play("hop")

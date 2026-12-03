@@ -1,7 +1,9 @@
 # game.py
 
 import pygame as pg
+
 import settings as st
+from audio import Audio
 from level import Level
 from player import Player
 from states import GameState
@@ -10,6 +12,12 @@ from states import GameState
 class Game:
     def __init__(self) -> None:
         pg.init()
+        pg.init()
+
+        Audio()
+
+        import pygame._sdl2.audio as sa
+        print(sa.get_audio_device_names(False))
 
         self.screen: pg.Surface = pg.display.set_mode((st.WIDTH, st.HEIGHT), pg.SCALED)
         self.clock: pg.time.Clock = pg.time.Clock()
@@ -29,7 +37,7 @@ class Game:
             self.update()
             self.render()
 
-            self.dt = min(self.clock.tick(st.FPS) / 1000, 0.05)   # seconds, capped
+            self.dt = self.clock.tick(st.FPS) / 1000
 
         pg.quit()
 
