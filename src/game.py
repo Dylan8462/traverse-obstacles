@@ -11,13 +11,11 @@ from states import GameState
 
 class Game:
     def __init__(self) -> None:
+        pg.mixer.pre_init(44100, -16, 2, 1024)
         pg.init()
-        pg.init()
+        pg.mixer.init()
 
-        Audio()
-
-        import pygame._sdl2.audio as sa
-        print(sa.get_audio_device_names(False))
+        Audio().play()
 
         self.screen: pg.Surface = pg.display.set_mode((st.WIDTH, st.HEIGHT), pg.SCALED)
         self.clock: pg.time.Clock = pg.time.Clock()
@@ -74,6 +72,7 @@ class Game:
                 self.player.die()
                 
         if self.player.row == 0:           # made it across
+            Audio.sfx("complete")
             self.player.score += 1
             self.level.populate()
             self.player.reset()

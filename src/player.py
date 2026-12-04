@@ -75,6 +75,7 @@ class Player(Object):
             self.reset()
 
     def die(self) -> None:
+        Audio.sfx("die")
         self.state = Status.DEAD
         self.score = 0
 
@@ -82,12 +83,12 @@ class Player(Object):
     def keyvent(self, key: int) -> None:
         if key not in KEYS:
             return
+        
+        Audio.sfx("hop")
 
         self.dir = KEYS[key]
-        
         dx, dy = STEP[self.dir]
         
         self.col = max(0, min(st.COLS - 1, self.col + dx)) # clamp player inside bounds
         self.row = max(0, min(st.ROWS - 1, self.row + dy)) # same but bottom / top
         
-        Audio.play("hop")
