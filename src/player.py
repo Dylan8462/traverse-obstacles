@@ -37,7 +37,6 @@ class Player(Object):
             Facing.RIGHT: Object.sprite(48, 16),
         }
 
-        self.score: int = 0
         self.reset()
 
         self.x: int
@@ -77,7 +76,6 @@ class Player(Object):
     def die(self) -> None:
         Audio.sfx("die")
         self.state = Status.DEAD
-        self.score = 0
 
     # Read key input from events in Game
     def keyvent(self, key: int) -> None:

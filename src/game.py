@@ -13,7 +13,8 @@ class Game:
     def __init__(self) -> None:
         pg.mixer.pre_init(44100, -16, 2, 1024)
         pg.init()
-        pg.mixer.init()
+
+        pg.display.set_caption("Traverse Obstacles")
 
         Audio().play()
 
@@ -26,7 +27,9 @@ class Game:
         self.level: Level = Level()
         self.player: Player = Player()
 
-        pg.display.set_caption("Traverse Obstacles")
+        self.font: pg.font = pg.font.SysFont(None, 12)
+        self.score_text: pg.Surface = self.font.render(f"Score: 0", False, pg.color.Color(255, 255, 255))
+        self.score: int = 0
 
     # main game loop
     def run(self) -> None:
@@ -70,10 +73,14 @@ class Game:
         for car in self.level.cars:
             if car.hitbox().colliderect(self.player.hitbox()):
                 self.player.die()
+                self.score = 0
                 
         if self.player.row == 0:           # made it across
             Audio.sfx("complete")
-            self.player.score += 1
+
+            self.score += 1
+            self.score_text = self.font.render(f"Score: {self.score}", False, pg.color.Color(255, 255, 255))
+            
             self.level.populate()
             self.player.reset()
 
@@ -81,6 +88,6 @@ class Game:
     def render(self) -> None:
         self.level.draw(self.screen)
         self.player.draw(self.screen)
+        self.screen.blit(self.score_text, (10, 10))
 
-        pg.display.set_caption(f"Traverse Obstacles - score {self.player.score}")
         pg.display.flip()

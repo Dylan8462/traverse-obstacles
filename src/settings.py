@@ -4,12 +4,10 @@ from pathlib import Path
 
 FPS: int = 60
 
-LAYOUT: str = "GRRGRRRGRRGRRRG"   # top -> bottom; (G)rass, (R)oad
-
 TILE: int = 16
 
 COLS: int = 13
-ROWS: int = len(LAYOUT)
+ROWS: int = 15
 
 WIDTH: int = COLS * TILE
 HEIGHT: int = ROWS * TILE
