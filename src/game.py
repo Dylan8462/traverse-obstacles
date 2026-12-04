@@ -4,10 +4,10 @@ import pygame as pg
 
 import settings as st
 from audio import Audio
+from gui import GUI
 from level import Level
 from player import Player
 from states import GameState
-from gui import GUI
 
 
 class Game:
@@ -30,11 +30,11 @@ class Game:
         self.level: Level = Level()
         self.player: Player = Player()
 
-        self.font: pg.font = pg.font.Font(None, 36)
+        self.font: pg.font.Font = pg.font.Font(None, 36)
         self.score_text: pg.Surface = self.font.render("Score: 0", True, st.WHITE)
 
         self.score: int = 0
-        self.max: int = 0
+        self.max: int = self.read_score()
 
     # main game loop
     def run(self) -> None:
@@ -52,10 +52,12 @@ class Game:
         for event in pg.event.get():               # all events
             if event.type == pg.QUIT:                  # leaving game
                 self.state = GameState.QUIT
+                self.write_score()
                 
             elif event.type == pg.KEYDOWN:             # key events
                 if event.key == pg.K_ESCAPE:               # also leaving game
                     self.state = GameState.QUIT
+                    self.write_score()
 
                 elif event.key == pg.K_SPACE:              # space events
                     if self.state == GameState.START:          # starting game
@@ -66,13 +68,14 @@ class Game:
                         self.state = GameState.PLAYING
 
                 elif event.key == pg.K_p:                  # pausing
-                    self.state = (GameState.PAUSED
-                                  if self.state == GameState.PLAYING
-                                  else GameState.PLAYING)
-                    (Audio.pause()
-                     if self.state == GameState.PAUSED
-                     else Audio.unpause())
-                    
+                    if self.state == GameState.PLAYING:
+                        self.state = GameState.PAUSED
+                        Audio.pause()
+
+                    elif self.state == GameState.PAUSED:
+                        self.state = GameState.PLAYING
+                        Audio.unpause()
+
                 elif self.state == GameState.PLAYING:      # player movement
                     self.player.keyvent(event.key)
 
@@ -121,3 +124,10 @@ class Game:
             case GameState.GAMEOVER: self.gui.draw(self.screen, GameState.GAMEOVER, self.score, self.max)
 
         pg.display.flip()
+
+    def write_score(self) -> None:
+        st.DATA_DIR.mkdir(exist_ok = True)
+        st.SCORE_FILE.write_text(str(self.max))
+
+    def read_score(self) -> int:
+        return int(st.SCORE_FILE.read_text()) if st.SCORE_FILE.exists() else 0

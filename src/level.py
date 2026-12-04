@@ -3,6 +3,7 @@
 import random
 
 import pygame as pg
+
 import settings as st
 from enemy import Enemy
 from object import Object
